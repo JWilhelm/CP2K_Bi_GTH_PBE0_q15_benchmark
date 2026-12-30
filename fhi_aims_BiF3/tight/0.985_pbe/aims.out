@@ -1,0 +1,3326 @@
+------------------------------------------------------------
+          Invoking FHI-aims ...
+
+          When using FHI-aims, please cite the following reference:
+
+            Volker Blum, Ralf Gehrke, Felix Hanke, Paula Havu,
+            Ville Havu, Xinguo Ren, Karsten Reuter, and Matthias Scheffler,
+            'Ab Initio Molecular Simulations with Numeric Atom-Centered Orbitals',
+            Computer Physics Communications 180, 2175-2196 (2009)
+
+          In addition, many other developments in FHI-aims are likely important for
+          your particular application. If so, please cite them. A partial list of references
+          is written at the end of this file. Thank you for giving credit to the authors
+          of these developments.
+
+          For general information about FHI-aims please find us at
+
+            https://fhi-aims.org
+
+          Online tutorials can be found at
+
+            https://fhi-aims-club.gitlab.io/tutorials/tutorials-overview/
+
+          For any questions about FHI-aims, please visit our slack channel at
+
+            https://fhi-aims.slack.com
+
+          and our main development and support site at
+
+            https://aims-git.rz-berlin.mpg.de .
+
+          The latter site, in particular, has a wiki to collect information, as well
+          as an issue tracker to log discussions, suggest improvements, and report issues
+          or bugs. https://aims-git.rz-berlin.mpg.de is also the main development site
+          of the project and all new and updated code versions can be obtained there.
+          Please send an email to aims-coordinators@ms1p.org and we will add
+          you to these sites. They are for you and everyone is welcome there.
+
+------------------------------------------------------------
+
+
+
+  Date     :  20261229, Time     :  045632.852
+  Time zero on CPU 1             :   0.761271000000000E+00  s.
+  Internal wall clock time zero  :           567752192.852  s.
+
+  FHI-aims created a unique identifier for this run for later identification
+  aims_uuid : 346C5A11-09F6-407B-A0F1-83618F6E4507
+
+  Build configuration of the current instance of FHI-aims
+  -------------------------------------------------------
+  FHI-aims version      : 261112
+  Commit number         : GITDIR-NOTFOUND
+  CMake host system     : Linux-5.14.0-687.64.1.el9_8.x86_64
+  CMake version         : 3.31.8
+  OS Distribution       : Rocky Linux 9.8 (Blue Onyx)
+  Built on              : AMD EPYC 9655 96-Core Processor
+  Fortran compiler      : /opt/software/pc2/EB-SW/software/OpenMPI/5.0.8-GCC-14.3.0/bin/mpif90 (GNU) version 14.3.0
+  Fortran compiler flags: -O3 -march=znver4 -fallow-argument-mismatch -ffree-line-length-none
+  C compiler            : /opt/software/pc2/EB-SW/software/OpenMPI/5.0.8-GCC-14.3.0/bin/mpicc (GNU) version 14.3.0
+  C compiler flags      : -O3 -march=znver4 -std=gnu99
+  C++ compiler          : /opt/software/pc2/EB-SW/software/OpenMPI/5.0.8-GCC-14.3.0/bin/mpicxx (GNU) version 14.3.0
+  C++ compiler flags    : -O3 -march=znver4
+  HIP compiler          :
+  HIP compiler flags    :
+  HIP GPU arch          :
+  ELSI version          : 2.12.0
+  ELPA API version      : 20190501
+  Using MPI
+  Using ScaLAPACK
+  Using LibXC
+  Using i-PI
+  Using RLSY
+  Using GREENX
+  Linking against: /opt/software/pc2/EB-SW/software/ScaLAPACK/2.2.2-gompi-2025b-fb/lib/libscalapack.so
+                   /opt/software/pc2/EB-SW/software/OpenBLAS/0.3.30-GCC-14.3.0/lib/libopenblas.so
+
+  Using       24 parallel tasks.
+  Task     0 on core  48 (domain 48) of host cn1503 reporting.
+  Task     1 on core  49 (domain 49) of host cn1503 reporting.
+  Task     2 on core  50 (domain 50) of host cn1503 reporting.
+  Task     3 on core  51 (domain 51) of host cn1503 reporting.
+  Task     4 on core  52 (domain 52) of host cn1503 reporting.
+  Task     5 on core  53 (domain 53) of host cn1503 reporting.
+  Task     6 on core  54 (domain 54) of host cn1503 reporting.
+  Task     7 on core  55 (domain 55) of host cn1503 reporting.
+  Task     8 on core   8 (domain 8) of host cn1503 reporting.
+  Task     9 on core   9 (domain 9) of host cn1503 reporting.
+  Task    10 on core  10 (domain 10) of host cn1503 reporting.
+  Task    11 on core  11 (domain 11) of host cn1503 reporting.
+  Task    12 on core 144 (domain 144) of host cn1503 reporting.
+  Task    13 on core 145 (domain 145) of host cn1503 reporting.
+  Task    14 on core 146 (domain 146) of host cn1503 reporting.
+  Task    15 on core 147 (domain 147) of host cn1503 reporting.
+  Task    16 on core 148 (domain 148) of host cn1503 reporting.
+  Task    17 on core 149 (domain 149) of host cn1503 reporting.
+  Task    18 on core 150 (domain 150) of host cn1503 reporting.
+  Task    19 on core 151 (domain 151) of host cn1503 reporting.
+  Task    20 on core 104 (domain 104) of host cn1503 reporting.
+  Task    21 on core 105 (domain 105) of host cn1503 reporting.
+  Task    22 on core 106 (domain 106) of host cn1503 reporting.
+  Task    23 on core 107 (domain 107) of host cn1503 reporting.
+
+  Obtaining array dimensions for all initial allocations:
+  
+  -----------------------------------------------------------------------
+  Parsing control.in (first pass over file, find array dimensions only).
+  The contents of control.in will be repeated verbatim below
+  unless switched off by setting 'verbatim_writeout .false.' .
+  in the first line of control.in .
+  -----------------------------------------------------------------------
+  
+  override_illconditioning .true.
+  basis_threshold    1E-5
+  xc                 pbe
+  relativistic       atomic_zora scalar
+  spin               none
+  k_grid             7 7 7
+  sc_accuracy_rho    1E-6
+  sc_accuracy_eev    1E-4
+  sc_accuracy_etot   1E-7
+  sc_iter_limit      300
+  ################################################################################
+  #
+  #  FHI-aims code project
+  #  Volker Blum, Fritz Haber Institute Berlin, 2009
+  #
+  #  Suggested "tight" defaults for Bi atom (to be pasted into control.in file)
+  #
+  ################################################################################
+    species        Bi
+  #     global species definitions
+      nucleus             83
+      mass                208.98040
+  #
+      l_hartree           6
+  #
+      cut_pot             4.0  2.0  1.0
+      basis_dep_cutoff    1e-4
+  #
+      radial_base         74 7.0
+      radial_multiplier   2
+      angular_grids specified
+        division   0.1064  110
+        division   0.1579  194
+        division   0.2150  302
+        division   1.0164  434
+  #      division   1.1133  590
+  #      division   1.1970  770
+  #      division   7.7779  974
+  #      outer_grid  974
+        outer_grid  434
+   ################################################################################
+  #
+  #  Definition of "minimal" basis
+  #
+  ################################################################################
+  #     valence basis states
+      valence      6  s   2.
+      valence      6  p   3.
+      valence      5  d  10.
+      valence      4  f  14.
+  #     ion occupancy
+      ion_occ     6  s    1.
+      ion_occ     6  p    2.
+      ion_occ     5  d   10.
+      ion_occ     4  f   14.
+  ################################################################################
+  #
+  #  Suggested additional basis functions. For production calculations,
+  #  uncomment them one after another (the most important basis functions are
+  #  listed first).
+  #
+  #  Constructed for dimers: 2.225, 2.61, 3.125, 3.75, 4.75 AA
+  #
+  ################################################################################
+  #  "First tier" - max. impr. -158.89 meV, min. impr. -15.41 meV
+       hydro 2 p 1.4
+       ionic 5 d auto
+       hydro 4 f 7.6
+       hydro 3 s 3.3
+       hydro 5 g 10.4
+  #  "Second tier" - max. impr. -8.24  meV, min. impr. -0.46 meV
+  #     ionic 6 d auto
+  #     hydro 3 p 3.1
+  #     hydro 6 h 14
+  #     hydro 5 f 15.6
+  #     hydro 4 f 5.6
+  #     hydro 6 s 19.6
+  #  "Third tier" - max. impr. -0.99 meV, min. impr. -0.11 meV
+  #     hydro 4 d 4.4
+  #     hydro 5 g 8.8
+  #     hydro 3 p 2.4
+  #     hydro 6 h 12
+  #     hydro 4 d 5.2
+  #     hydro 4 f 16.4
+  #     hydro 4 s 4.2
+  ################################################################################
+  #
+  #  FHI-aims code project
+  #  Volker Blum, Fritz Haber Institute Berlin, 2009
+  #
+  #  Suggested "tight" defaults for F atom (to be pasted into control.in file)
+  #
+  ################################################################################
+    species        F
+  #     global species definitions
+      nucleus             9
+      mass                18.9984032
+  #
+      l_hartree           6
+  #
+      cut_pot             4.0  2.0  1.0
+      basis_dep_cutoff    1e-4
+  #
+      radial_base         37 7.0
+      radial_multiplier   2
+      angular_grids specified
+        division   0.4014  110
+        division   0.5291  194
+        division   0.6019  302
+        division   0.6814  434
+  #      division   0.7989  590
+  #      division   0.8965  770
+  #      division   1.3427  974
+  #      outer_grid   974
+        outer_grid  434
+  ################################################################################
+  #
+  #  Definition of "minimal" basis
+  #
+  ################################################################################
+  #     valence basis states
+      valence      2  s   2.
+      valence      2  p   5.
+  #     ion occupancy
+      ion_occ      2  s   1.
+      ion_occ      2  p   4.
+  ################################################################################
+  #
+  #  Suggested additional basis functions. For production calculations,
+  #  uncomment them one after another (the most important basis functions are
+  #  listed first).
+  #
+  #  Constructed for dimers: 1.2 A, 1.418 A, 1.75 A, 2.25 A, 3.25 A
+  #
+  ################################################################################
+  #  "First tier" - improvements: -149.44 meV to -45.88 meV
+       hydro 2 p 1.7
+       hydro 3 d 7.4
+       hydro 3 s 6.8
+  #  "Second tier" - improvements: -12.96 meV to -1.56 meV
+       hydro 4 f 11.2
+       ionic 2 p auto
+       hydro 1 s 0.75
+       hydro 4 d 8.8
+       hydro 5 g 16.8
+  #  "Third tier" - improvements: -0.58 meV to -0.05 meV
+  #     hydro 3 p 6.2
+  #     hydro 3 s 3.2
+  #     hydro 4 f 9.6
+  #     hydro 3 s 19.6
+  #     hydro 4 d 8.6
+  #     hydro 5 g 14.4
+  # Further basis functions: -0.05 meV and below
+  #     hydro 3 p 4.2
+  ################################################################################
+  #
+  # For methods that use the localized form of the "resolution of identity" for
+  # the two-electron Coulomb operator (RI_method LVL), particularly Hartree-Fock and
+  # hybrid density functional calculations, the highest accuracy can be obtained by
+  # uncommenting the line beginning with "for_aux"  below, thus adding an extra g radial
+  # function to the construction of the product basis set for the expansion.
+  # See Ref. New J. Phys. 17, 093020 (2015) for more information, particularly Figs. 1 and 6.
+  #
+  ################################################################################
+  #
+  # for_aux hydro 5 g 6.0
+  
+  -----------------------------------------------------------------------
+  Completed first pass over input file control.in .
+  -----------------------------------------------------------------------
+  
+  
+  -----------------------------------------------------------------------
+  Parsing geometry.in (first pass over file, find array dimensions only).
+  The contents of geometry.in will be repeated verbatim below
+  unless switched off by setting 'verbatim_writeout .false.' .
+  in the first line of geometry.in .
+  -----------------------------------------------------------------------
+  
+  lattice_vector 0.00000000 2.78472896 2.78472896
+  lattice_vector 2.78472896 0.00000000 2.78472896
+  lattice_vector 2.78472896 2.78472896 0.00000000
+  atom 0.00000000 0.00000000 0.00000000 Bi
+  atom 1.39236448 1.39236448 1.39236448 F
+  atom 2.78472896 2.78472896 2.78472896 F
+  atom 4.17709344 4.17709344 4.17709344 F
+  
+  -----------------------------------------------------------------------
+  Completed first pass over input file geometry.in .
+  -----------------------------------------------------------------------
+  
+
+  Basic array size parameters:
+  | Number of species                 :        2
+  | Number of atoms                   :        4
+  | Number of lattice vectors         :        3
+  | Max. basis fn. angular momentum   :        4
+  | Max. atomic/ionic basis occupied n:        6
+  | Max. number of basis fn. types    :        3
+  | Max. radial fns per species/type  :       15
+  | Max. logarithmic grid size        :     1492
+  | Max. radial integration grid size :      149
+  | Max. angular integration grid size:      434
+  | Max. angular grid division number :        8
+  | Radial grid for Hartree potential :     1492
+  | Number of spin channels           :        1
+
+  Definition of standardized fundamental physical constants in this FHI-aims run:
+  | Using the set of values used in FHI-aims up to 2024, which combines values from
+  | different CODATA sets - see constants.f90.
+  | Use the 'codata' keyword in control.in to change this selection.
+
+  Memory overcommitment is allowed on your operating system.
+
+------------------------------------------------------------
+          Reading file control.in.
+------------------------------------------------------------
+  override_illconditioning: Explicitly overriding any built-in checks for an ill-conditioned overlap matrix.
+** WARNING:
+  ***  If you use this flag, you should really know what you are doing.
+** END OF WARNING
+** WARNING:
+  *** DO NOT keep this flag set by default in all your control.in files.
+** END OF WARNING
+  Threshold for basis singularities:  0.1000E-04
+  XC: Using PBE gradient-corrected functionals.
+  Scalar relativistic treatment of kinetic energy: on-site free-atom approximation to ZORA.
+  Spin treatment: No spin polarisation.
+  Found k-point grid:         7         7         7
+  Convergence accuracy of self-consistent charge density:  0.1000E-05
+  Convergence accuracy of sum of eigenvalues:  0.1000E-03
+  Convergence accuracy of total energy:  0.1000E-06
+  Maximum number of s.-c. iterations  :   300
+
+  Reading configuration options for species Bi                  .
+  | Found nuclear charge :  83.0000
+  | Found atomic mass :    208.98040000000000      amu
+  | Found l_max for Hartree potential  :   6
+  | Found cutoff potl. onset [A], width [A], scale factor :    4.00000    2.00000    1.00000
+  | Threshold for basis-dependent cutoff potential is   0.100000E-03
+  | Found data for basic radial integration grid :    74 points, outermost radius =    7.000 A
+  | Found multiplier for basic radial grid :   2
+  | Found angular grid specification: user-specified.
+  | Specified grid contains     5 separate shells.
+  | Check grid settings after all constraints further below.
+  | Found free-atom valence shell :  6 s   2.000
+  | Found free-atom valence shell :  6 p   3.000
+  | Found free-atom valence shell :  5 d  10.000
+  | Found free-atom valence shell :  4 f  14.000
+  | Found free-ion valence shell :  6 s   1.000
+  | Found free-ion valence shell :  6 p   2.000
+  | Found free-ion valence shell :  5 d  10.000
+  | Found free-ion valence shell :  4 f  14.000
+  | Found hydrogenic basis function :  2 p   1.400
+  | Found ionic basis function :  5 d , default cutoff radius.
+  | Found hydrogenic basis function :  4 f   7.600
+  | Found hydrogenic basis function :  3 s   3.300
+  | Found hydrogenic basis function :  5 g  10.400
+ | Encountered keyword species, ending the description of species Bi                  .
+  Species Bi                  : Missing cutoff potential type.
+  Defaulting to exp(1/x)/(1-x)^2 type cutoff potential.
+  Species Bi: No 'logarithmic' tag. Using default grid for free atom:
+  | Default logarithmic grid data [bohr] : 0.1000E-03 0.1000E+03 0.1012E+01
+  | Will include ionic basis functions of  2.0-fold positive Bi                   ion.
+  Species Bi: On-site basis accuracy parameter (for Gram-Schmidt orthonormalisation) not specified.
+  Using default value basis_acc =  0.1000000E-03.
+  Species Bi                  : Using default innermost maximum threshold i_radial=  2 for radial functions.
+  Species Bi                  : Default cutoff onset for free atom density etc. : 0.40000000E+01 AA.
+  Species Bi                  : Basic radial grid will be enhanced according to radial_multiplier =   2, to contain   149 grid points.
+
+  Reading configuration options for species F                   .
+  | Found nuclear charge :   9.0000
+  | Found atomic mass :    18.998403199999998      amu
+  | Found l_max for Hartree potential  :   6
+  | Found cutoff potl. onset [A], width [A], scale factor :    4.00000    2.00000    1.00000
+  | Threshold for basis-dependent cutoff potential is   0.100000E-03
+  | Found data for basic radial integration grid :    37 points, outermost radius =    7.000 A
+  | Found multiplier for basic radial grid :   2
+  | Found angular grid specification: user-specified.
+  | Specified grid contains     5 separate shells.
+  | Check grid settings after all constraints further below.
+  | Found free-atom valence shell :  2 s   2.000
+  | Found free-atom valence shell :  2 p   5.000
+  | Found free-ion valence shell :  2 s   1.000
+  | Found free-ion valence shell :  2 p   4.000
+  | Found hydrogenic basis function :  2 p   1.700
+  | Found hydrogenic basis function :  3 d   7.400
+  | Found hydrogenic basis function :  3 s   6.800
+  | Found hydrogenic basis function :  4 f  11.200
+  | Found ionic basis function :  2 p , default cutoff radius.
+  | Found hydrogenic basis function :  1 s   0.750
+  | Found hydrogenic basis function :  4 d   8.800
+  | Found hydrogenic basis function :  5 g  16.800
+  Species F                   : Missing cutoff potential type.
+  Defaulting to exp(1/x)/(1-x)^2 type cutoff potential.
+  Species F : No 'logarithmic' tag. Using default grid for free atom:
+  | Default logarithmic grid data [bohr] : 0.1000E-03 0.1000E+03 0.1012E+01
+  | Will include ionic basis functions of  2.0-fold positive F                    ion.
+  Species F : On-site basis accuracy parameter (for Gram-Schmidt orthonormalisation) not specified.
+  Using default value basis_acc =  0.1000000E-03.
+  Species F                   : Using default innermost maximum threshold i_radial=  2 for radial functions.
+  Species F                   : Default cutoff onset for free atom density etc. : 0.40000000E+01 AA.
+  Species F                   : Basic radial grid will be enhanced according to radial_multiplier =   2, to contain    75 grid points.
+
+  Finished reading input file 'control.in'.
+
+------------------------------------------------------------
+
+
+------------------------------------------------------------
+          Reading geometry description geometry.in.
+------------------------------------------------------------
+  | The smallest distance between any two atoms is         2.41164602 AA.
+  | The first atom of this pair is atom number                      1 .
+  | The second atom of this pair is atom number                     4 .
+  | Wigner-Seitz cell of the first atom image           0     0     0 .
+  | (The Wigner-Seitz cell of the second atom is 0 0 0  by definition.)
+
+  Symmetry information by spglib:
+  | Precision set to  0.1E-04
+  | Number of Operations  : 48
+  | Space group           : 225
+  | International         : Fm-3m   P
+  | Schoenflies           : Oh^5
+  Input structure read successfully.
+  The structure contains        4 atoms,  and a total of        110.000 electrons.
+
+  Input geometry:
+  | Unit cell:
+  |        0.00000000        2.78472896        2.78472896
+  |        2.78472896        0.00000000        2.78472896
+  |        2.78472896        2.78472896        0.00000000
+  | Atomic structure:
+  |       Atom                x [A]            y [A]            z [A]
+  |    1: Species Bi            0.00000000        0.00000000        0.00000000
+  |    2: Species F             1.39236448        1.39236448        1.39236448
+  |    3: Species F             2.78472896        2.78472896        2.78472896
+  |    4: Species F             4.17709344        4.17709344        4.17709344
+
+  Lattice parameters for 3D lattice (in Angstroms) :     3.938201    3.938201    3.938201
+  Angle(s) between unit vectors (in degrees)       :    60.000000   60.000000   60.000000
+
+
+  Quantities derived from the lattice vectors (in Angstrom^-1):
+  | Reciprocal lattice vector 1: -1.128150  1.128150  1.128150
+  | Reciprocal lattice vector 2:  1.128150 -1.128150  1.128150
+  | Reciprocal lattice vector 3:  1.128150  1.128150 -1.128150
+  | Unit cell volume                               :   0.431896E+02  Angstrom^3
+
+  Fractional coordinates:
+                         L1                L2                L3
+       atom_frac         0.00000000        0.00000000        0.00000000  Bi
+       atom_frac         0.25000000        0.25000000        0.25000000  F
+       atom_frac         0.50000000        0.50000000        0.50000000  F
+       atom_frac         0.75000000        0.75000000        0.75000000  F
+
+  Slab Identifier: This seems to be a bulk system.
+
+  Finished reading input file 'geometry.in'.
+
+
+  Consistency checks for the contents of control.in are next.
+
+  MPI_IN_PLACE appears to work with this MPI implementation.
+  | Keeping use_mpi_in_place .true. (see manual).
+  Target number of points in a grid batch is not set. Defaulting to  100
+  Method for grid partitioning is not set. Defaulting to parallel hash+maxmin partitioning.
+  Batch size limit is not set. Defaulting to    200
+  By default, will store active basis functions for each batch.
+  If in need of memory, prune_basis_once .false. can be used to disable this option.
+  communication_type for Hartree potential was not specified.
+  Defaulting to calc_hartree .
+  Defaulting to Pulay charge density mixer.
+  Pulay mixer: Number of relevant iterations not set.
+  Defaulting to    8 iterations.
+  Pulay mixer: Number of initial linear mixing iterations not set.
+  Defaulting to    0 iterations.
+  Work space size for distributed Hartree potential not set.
+  Defaulting to   0.200000E+03 MB.
+  Mixing parameter for charge density mixing has not been set.
+  Using default: charge_mix_param =     0.0500.
+  The mixing parameter will be adjusted in iteration number     2 of each s.c.f. cycle (i.e., each geometry step).
+  Algorithm-dependent basis array size parameters:
+  | n_max_pulay                         :        8
+  Presetting      1001 iterations before the initial mixing cycle
+  is restarted anyway using the sc_init_iter criterion / keyword.
+  Presetting a factor      1.000 between actual scf density residual
+  and density convergence criterion sc_accuracy_rho below which sc_init_iter
+  takes no effect.
+  Calculation of forces was not defined in control.in. No forces will be calculated.
+  Geometry relaxation not requested: no relaxation will be performed.
+  No accuracy limit for integral partition fn. given. Defaulting to  0.1000E-14.
+  No threshold value for u(r) in integrations given. Defaulting to  0.1000E-05.
+  No occupation type (smearing scheme) given. Defaulting to Gaussian broadening, width =  0.1000E-01 eV.
+  The width will be adjusted in iteration number     2 of each s.c.f. cycle (i.e., each geometry step).
+  No accuracy for occupation numbers given. Defaulting to  0.1000E-12.
+  No threshold value for occupation numbers given. Defaulting to  0.0000E+00.
+  No accuracy for fermi level given. Defaulting to  0.1000E-19.
+  Maximum # of iterations to find E_F not set. Defaulting to  200.
+  Preferred method for the eigenvalue solver ('KS_method') not specified in 'control.in'.
+  Defaulting to serial version, LAPACK (via ELSI), since more k-points than CPUs available.
+  partition_type (choice of integration weights) for integrals was not specified.
+  | Using a version of the partition function of Stratmann and coworkers ('stratmann_sparse').
+  | At each grid point, the set of atoms used to build the partition table is smoothly restricted to
+  | only those atoms whose free-atom density would be non-zero at that grid point.
+  Partitioning for Hartree potential was not defined. Using partition_type for integrals.
+  | Adjusted default value of keyword multip_moments_threshold to:       0.10000000E-11
+  | This value may affect high angular momentum components of the Hartree potential in periodic systems.
+  Using 2025 definition of centers list for evaluation of the Stratmann partition function.
+  No q(lm)/r^(l+1) cutoff set for long-range Hartree potential.
+  | Using default value of  0.100000E-09 .
+  | Verify using the multipole_threshold keyword.
+  Defaulting to new monopole extrapolation.
+  Density update method: automatic selection selected.
+  Using density matrix based charge density update.
+  Using density matrix based charge density update.
+  Using packed matrix style: index .
+  Threshold of packed matrixes:  0.000000E+00
+  Defaulting to use time-reversal symmetry for k-point grid.
+  Charge integration errors on the 3D integration grid will be compensated
+  by explicit normalization and distribution of residual charges.
+  Use the "compensate_multipole_errors" flag to change this behaviour.
+  Set 'collect_eigenvectors' to be '.true.' for all serial calculations. This is mandatory.
+  Set 'collect_eigenvectors' to be '.true.' for KS_method lapack_fast and serial.
+  Found potential conflicts with setting 'use_local_index' for this calculation. Will not set it.
+
+  Consistency checks for the contents of geometry.in are next.
+
+
+  Range separation radius for Ewald summation (hartree_convergence_parameter):      3.07028984 bohr.
+  Number of empty states per atom not set in control.in - providing a guess from actual geometry.
+  | Total number of empty states used during s.c.f. cycle:       18
+  If you use a very high smearing, use empty_states (per atom!) in control.in to increase this value.
+
+  Structure-dependent array size parameters: 
+  | Maximum number of distinct radial functions  :       31
+  | Maximum number of basis functions            :      185
+  | Number of Kohn-Sham states (occupied + empty):       73
+------------------------------------------------------------
+
+  Checking k-grid inconsistencies now:
+  | k-point density for reciprocal lattice vector 1 is    3.58 nkpts / Angstrom^-1
+  | k-point density for reciprocal lattice vector 2 is    3.58 nkpts / Angstrom^-1
+  | k-point density for reciprocal lattice vector 3 is    3.58 nkpts / Angstrom^-1
+
+  | Ratio of k-point densities for reciprocal lattice vectors 1 vs 2 is    1.00
+  | Ratio of k-point densities for reciprocal lattice vectors 1 vs 3 is    1.00
+  | Ratio of k-point densities for reciprocal lattice vectors 2 vs 3 is    1.00
+
+  * The specified k_grid leads to a nearly homogenous k-grid density in non-vacuum directions,
+  * and seems sensible.
+
+  | Checks passed.
+  After read_input_data [GB]:    375.15
+
+  Consistency checks for stacksize environment parameter are next.
+
+  | Maximum stacksize for task 0: unlimited
+  | Maximum stacksize for task 1: unlimited
+  | Maximum stacksize for task 2: unlimited
+  | Maximum stacksize for task 3: unlimited
+  | Maximum stacksize for task 4: unlimited
+  | Maximum stacksize for task 5: unlimited
+  | Maximum stacksize for task 6: unlimited
+  | Maximum stacksize for task 7: unlimited
+  | Maximum stacksize for task 8: unlimited
+  | Maximum stacksize for task 9: unlimited
+  | Maximum stacksize for task 10: unlimited
+  | Maximum stacksize for task 11: unlimited
+  | Maximum stacksize for task 12: unlimited
+  | Maximum stacksize for task 13: unlimited
+  | Maximum stacksize for task 14: unlimited
+  | Maximum stacksize for task 15: unlimited
+  | Maximum stacksize for task 16: unlimited
+  | Maximum stacksize for task 17: unlimited
+  | Maximum stacksize for task 18: unlimited
+  | Maximum stacksize for task 19: unlimited
+  | Maximum stacksize for task 20: unlimited
+  | Maximum stacksize for task 21: unlimited
+  | Maximum stacksize for task 22: unlimited
+  | Maximum stacksize for task 23: unlimited
+  | Current stacksize for task 0: unlimited
+  | Current stacksize for task 1: unlimited
+  | Current stacksize for task 2: unlimited
+  | Current stacksize for task 3: unlimited
+  | Current stacksize for task 4: unlimited
+  | Current stacksize for task 5: unlimited
+  | Current stacksize for task 6: unlimited
+  | Current stacksize for task 7: unlimited
+  | Current stacksize for task 8: unlimited
+  | Current stacksize for task 9: unlimited
+  | Current stacksize for task 10: unlimited
+  | Current stacksize for task 11: unlimited
+  | Current stacksize for task 12: unlimited
+  | Current stacksize for task 13: unlimited
+  | Current stacksize for task 14: unlimited
+  | Current stacksize for task 15: unlimited
+  | Current stacksize for task 16: unlimited
+  | Current stacksize for task 17: unlimited
+  | Current stacksize for task 18: unlimited
+  | Current stacksize for task 19: unlimited
+  | Current stacksize for task 20: unlimited
+  | Current stacksize for task 21: unlimited
+  | Current stacksize for task 22: unlimited
+  | Current stacksize for task 23: unlimited
+
+  Performing system and environment tests:
+  | Environment variable OMP_NUM_THREADS correctly set to 1.
+  | Testing dsyrk()...
+  | All dsyrk() tests passed.
+  | Checking for MPI...
+  | MPI_Bcast() test passed.
+  | Checking for ScaLAPACK...
+  | Testing pdtran()...
+  | All pdtran() tests passed.
+  | Testing CPU compatibility for run-time vs. build-time.
+  | Reading /proc/cpuinfo for CPU information ...
+  | Built for  : AMD EPYC 9655 96-Core Processor
+  | Running on : AMD EPYC 9655 96-Core Processor
+  | Runtime CPU compatibility verified.
+  
+  After prepare_system [GB]:    375.00
+
+------------------------------------------------------------
+          Preparing all fixed parts of the calculation.
+------------------------------------------------------------
+  Determining machine precision:
+     2.2250738585072014E-308
+  Setting up grids for atomic and cluster calculations.
+
+  Creating wave function, potential, and density for free atoms.
+  Runtime choices for atomic solver:
+  | atomic solver xc        : PBE
+  | compute density gradient: 1
+  | compute kinetic density : F
+
+  Species: Bi
+
+  List of occupied orbitals and eigenvalues:
+    n    l              occ      energy [Ha]    energy [eV]
+    1    0           2.0000     -3697.986071   -100627.3209
+    2    0           2.0000      -611.554229    -16641.2373
+    3    0           2.0000      -145.351754     -3955.2225
+    4    0           2.0000       -33.196917      -903.3341
+    5    0           2.0000        -5.789206      -157.5323
+    6    0           2.0000        -0.527649       -14.3581
+    2    1           6.0000      -521.762319    -14197.8751
+    3    1           6.0000      -120.341486     -3274.6585
+    4    1           6.0000       -25.066269      -682.0879
+    5    1           6.0000        -3.514325       -95.6296
+    6    1           3.0000        -0.164236        -4.4691
+    3    2          10.0000       -95.376005     -2595.3131
+    4    2          10.0000       -15.807129      -430.1339
+    5    2          10.0000        -0.991264       -26.9737
+    4    3          14.0000        -5.615839      -152.8148
+
+
+  Species: F
+
+  List of occupied orbitals and eigenvalues:
+    n    l              occ      energy [Ha]    energy [eV]
+    1    0           2.0000       -24.399755      -663.9511
+    2    0           2.0000        -1.098813       -29.9002
+    2    1           5.0000        -0.408322       -11.1110
+
+
+  Adding cutoff potential to free-atom effective potential.
+  Creating fixed part of basis set: Ionic, confined, hydrogenic.
+
+  Bi                   ion:
+  Runtime choices for ionic solver:
+  | ionic solver xc        : PBE
+
+  List of free ionic orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]
+    1    0     -3698.781319   -100648.9607
+    2    0      -612.285511    -16661.1365
+    3    0      -146.073738     -3974.8687
+    4    0       -33.916361      -922.9111
+    5    0        -6.505269      -177.0174
+    6    0        -1.167632       -31.7729
+    2    1      -522.491978    -14217.7301
+    3    1      -121.062993     -3294.2917
+    4    1       -25.785419      -701.6569
+    5    1        -4.229422      -115.0884
+    6    1        -0.735871       -20.0241
+    3    2       -96.096862     -2614.9286
+    4    2       -16.525876      -449.6920
+    5    2        -1.697377       -46.1880
+    4    3        -6.334204      -172.3625
+
+
+  List of ionic basis orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]    outer radius [A]
+    5    2        -1.697372       -46.1878       3.525769
+
+
+  Bi                   hydrogenic:
+
+  List of hydrogenic basis orbitals: 
+    n    l      effective z      eigenvalue [eV]  inner max. [A]     outer max. [A]     outer radius [A]   
+    2    1         1.400000        -6.6027           1.498329           1.498329           5.475028
+    4    3         7.600000       -49.1164           1.117341           1.117341           4.786133
+    3    0         3.300000       -16.4170           0.119288           2.084283           5.475028
+    5    4        10.400000       -58.8635           1.278166           1.278166           4.904596
+
+
+  F                    ion:
+  Runtime choices for ionic solver:
+  | ionic solver xc        : PBE
+
+  List of free ionic orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]
+    1    0       -26.097677      -710.1539
+    2    0        -2.490996       -67.7834
+    2    1        -1.790314       -48.7169
+
+
+  List of ionic basis orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]    outer radius [A]
+    2    1        -1.790310       -48.7168       3.346350
+
+
+  F                    hydrogenic:
+
+  List of hydrogenic basis orbitals: 
+    n    l      effective z      eigenvalue [eV]  inner max. [A]     outer max. [A]     outer radius [A]   
+    2    1         1.700000        -9.8152           1.243149           1.243149           5.456835
+    3    2         7.400000       -82.7830           0.642428           0.642428           3.645323
+    3    0         6.800000       -69.9029           0.057797           1.022293           4.119347
+    4    3        11.200000      -106.6685           0.753086           0.753086           3.645323
+    1    0         0.750000        -7.6499           0.708432           0.708432           5.390532
+    4    2         8.800000       -65.8514           0.408679           1.273919           4.598451
+    5    4        16.800000      -153.6028           0.790827           0.790827           3.471355
+
+  Creating atomic-like basis functions for current effective potential.
+
+  Species Bi                  :
+
+  List of atomic basis orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]    outer radius [A]
+    1    0     -3697.986071   -100627.3209       0.113595
+    2    0      -611.554229    -16641.2373       0.294767
+    3    0      -145.351754     -3955.2225       0.613809
+    4    0       -33.196917      -903.3341       1.247294
+    5    0        -5.789206      -157.5323       2.829356
+    6    0        -0.527649       -14.3581       5.277870
+    2    1      -521.762319    -14197.8751       0.309539
+    3    1      -120.341486     -3274.6585       0.660524
+    4    1       -25.066269      -682.0879       1.392361
+    5    1        -3.514325       -95.6296       3.482929
+    6    1        -0.164236        -4.4691       5.408504
+    3    2       -95.376005     -2595.3131       0.702158
+    4    2       -15.807129      -430.1339       1.672593
+    5    2        -0.991264       -26.9737       5.025991
+    4    3        -5.615839      -152.8148       2.473352
+
+
+  Species F                   :
+
+  List of atomic basis orbitals and eigenvalues:
+    n    l      energy [Ha]    energy [eV]    outer radius [A]
+    1    0       -24.399755      -663.9511       1.258440
+    2    0        -1.098813       -29.9002       4.948424
+    2    1        -0.408322       -11.1110       5.260332
+
+  Assembling full basis from fixed parts.
+  | Species Bi :   atomic orbital   1 s accepted.
+  | Species Bi :   atomic orbital   2 s accepted.
+  | Species Bi :   atomic orbital   3 s accepted.
+  | Species Bi :   atomic orbital   4 s accepted.
+  | Species Bi :   atomic orbital   5 s accepted.
+  | Species Bi :   atomic orbital   6 s accepted.
+  | Species Bi :    hydro orbital   3 s accepted.
+  | Species Bi :   atomic orbital   2 p accepted.
+  | Species Bi :   atomic orbital   3 p accepted.
+  | Species Bi :   atomic orbital   4 p accepted.
+  | Species Bi :   atomic orbital   5 p accepted.
+  | Species Bi :   atomic orbital   6 p accepted.
+  | Species Bi :    hydro orbital   2 p accepted.
+  | Species Bi :   atomic orbital   3 d accepted.
+  | Species Bi :   atomic orbital   4 d accepted.
+  | Species Bi :    ionic orbital   5 d accepted.
+  | Species Bi :   atomic orbital   5 d accepted.
+  | Species Bi :   atomic orbital   4 f accepted.
+  | Species Bi :    hydro orbital   4 f accepted.
+  | Species Bi :    hydro orbital   5 g accepted.
+  | Species F :   atomic orbital   1 s accepted.
+  | Species F :    hydro orbital   3 s accepted.
+  | Species F :   atomic orbital   2 s accepted.
+  | Species F :    hydro orbital   1 s accepted.
+  | Species F :    ionic orbital   2 p accepted.
+  | Species F :   atomic orbital   2 p accepted.
+  | Species F :    hydro orbital   2 p accepted.
+  | Species F :    hydro orbital   3 d accepted.
+  | Species F :    hydro orbital   4 d accepted.
+  | Species F :    hydro orbital   4 f accepted.
+  | Species F :    hydro orbital   5 g accepted.
+
+  Basis size parameters after reduction:
+  | Total number of radial functions:       31
+  | Total number of basis functions :      185
+
+  Per-task memory consumption for arrays in subroutine allocate_ext:
+  |          11.846644MB.
+  Testing on-site integration grid accuracy.
+  |  Species  Function  <phi|h_atom|phi> (log., in eV)  <phi|h_atom|phi> (rad., in eV)
+           1        1            -100627.3208982639            -100627.2996741823
+           1        2             -16641.2372737171             -16641.2368359008
+           1        3              -3955.2224609513              -3955.2224253603
+           1        4               -903.3340779549               -903.3340668369
+           1        5               -157.5323151829               -157.5323116459
+           1        6                -14.3581052939                -14.3581048367
+           1        7                  2.4266791765                  2.4265585591
+           1        8             -14197.8750752218             -14197.8750650273
+           1        9              -3274.6584585113              -3274.6584499390
+           1       10               -682.0878947748               -682.0878883421
+           1       11                -95.6296403535                -95.6296383595
+           1       12                 -4.4729271400                 -4.4729300624
+           1       13                  4.5774169554                  4.5773849471
+           1       14              -2595.3131326095              -2595.3131294586
+           1       15               -430.1338752754               -430.1338716424
+           1       16                -26.9608280946                -26.9608272902
+           1       17                  9.1704418761                  9.1704420489
+           1       18               -152.8147521242               -152.8147511026
+           1       19                 16.4356671694                 16.4356672536
+           1       20                 35.7237323847                 35.7237323315
+           2       21               -663.9511035859               -663.9510965347
+           2       22                 16.8473106159                 16.8472938394
+           2       23                -28.4523406636                -28.4523493115
+           2       24                 12.4014384933                 12.4011704686
+           2       25                -10.1252217119                -10.1252216241
+           2       26                 14.2804857847                 14.2804811943
+           2       27                 15.1514256812                 15.1507074479
+           2       28                 44.8493936992                 44.8493937300
+           2       29                 56.5646907683                 56.5646916483
+           2       30                 81.3482031708                 81.3482031998
+           2       31                131.3295412779                131.3295412014
+
+  Preparing densities etc. for the partition functions (integrals / Hartree potential).
+
+  Preparations completed.
+  max(cpu_time)          :      0.270 s.
+  Wall clock time (cpu1) :      0.271 s.
+------------------------------------------------------------
+  After prepare_scf [GB]:    374.90
+
+  Initializing index lists of integration centers etc. from given atomic structure:
+  Mapping all atomic coordinates to central unit cell.
+
+  Initializing the k-points
+  Using symmetry for reducing the k-points
+  | k-points reduced from:      343 to      172
+  | Number of k-points                             :       172
+  The eigenvectors in the calculations are COMPLEX.
+  | K-points in task   0:         7
+  | K-points in task   1:         8
+  | K-points in task   2:         8
+  | K-points in task   3:         8
+  | K-points in task   4:         8
+  | K-points in task   5:         7
+  | K-points in task   6:         7
+  | K-points in task   7:         7
+  | K-points in task   8:         7
+  | K-points in task   9:         7
+  | K-points in task  10:         7
+  | K-points in task  11:         7
+  | K-points in task  12:         7
+  | K-points in task  13:         7
+  | K-points in task  14:         7
+  | K-points in task  15:         7
+  | K-points in task  16:         7
+  | K-points in task  17:         7
+  | K-points in task  18:         7
+  | K-points in task  19:         7
+  | K-points in task  20:         7
+  | K-points in task  21:         7
+  | K-points in task  22:         7
+  | K-points in task  23:         7
+  | Number of basis functions in the Hamiltonian integrals       :      5962
+  | Number of basis functions in a single unit cell              :       185
+  | Number of centers in hartree potential                       :      1346
+  | Number of centers in hartree multipole                       :      1184
+  | Number of centers in electron density summation              :       792
+  | Number of centers in basis integrals                         :       882
+  | Number of centers in integrals                               :       279
+  | Number of centers in hamiltonian                             :       792
+  | Number of centers in partition table from touching 0-cell    :       593
+  | Number of centers in partition table total                   :      1580
+  | Consuming        720 KiB for k_phase.
+  | Number of super-cells (origin) [n_cells]                     :        1331
+  | Number of super-cells (after PM_index) [n_cells]             :         268
+  | Number of super-cells in hamiltonian [n_cells_in_hamiltonian]:         268
+  | Size of matrix packed + index [n_hamiltonian_matrix_size]    :      954917
+  After initialize_bc_dependent_lists [GB]:    373.80
+
+------------------------------------------------------------
+          Begin self-consistency loop: Initialization.
+
+          Date     :  20261229, Time     :  045633.449
+------------------------------------------------------------
+  Available memory per node after initialize_hartree_non_periodic_ewald [GB]:    373.80
+  | Estimated reciprocal-space cutoff momentum G_max:         3.23988097 bohr^-1 .
+  | Reciprocal lattice points for long-range Hartree potential:     168
+  Available memory per node after initialize_recip_hartree_potential [GB]:    373.80
+  Available memory per node after initialize_scalapack [GB]:    373.80
+  Available memory per node after aims_elsi_init_scf [GB]:    373.80
+  Available memory per node after initialize_fixed_grids [GB]:    373.79
+  Partitioning the integration grid into batches with parallel hashing+maxmin method.
+  | Number of batches:     1790
+  | Maximal batch size:     113
+  | Minimal batch size:      12
+  | Average batch size:      64.668
+  | Standard deviation of batch sizes:      13.928
+
+  Integration load balanced across    24 MPI tasks.
+  Work distribution over tasks is as follows:
+  Task     0 has       4839 integration points.
+  Task     1 has       4846 integration points.
+  Task     2 has       4796 integration points.
+  Task     3 has       4792 integration points.
+  Task     4 has       4796 integration points.
+  Task     5 has       4810 integration points.
+  Task     6 has       4832 integration points.
+  Task     7 has       4841 integration points.
+  Task     8 has       4838 integration points.
+  Task     9 has       4790 integration points.
+  Task    10 has       4832 integration points.
+  Task    11 has       4844 integration points.
+  Task    12 has       4834 integration points.
+  Task    13 has       4842 integration points.
+  Task    14 has       4817 integration points.
+  Task    15 has       4826 integration points.
+  Task    16 has       4824 integration points.
+  Task    17 has       4820 integration points.
+  Task    18 has       4791 integration points.
+  Task    19 has       4828 integration points.
+  Task    20 has       4810 integration points.
+  Task    21 has       4829 integration points.
+  Task    22 has       4838 integration points.
+  Task    23 has       4841 integration points.
+  Available memory per node after partition_grid [GB]:    373.21
+  Initializing partition tables, free-atom densities, potentials, etc. across the integration grid (initialize_grid_storage).
+  | initialize_grid_storage: Actual outermost partition radius vs. multipole_radius_free
+  | (-- VB: in principle, multipole_radius_free should be larger, hence this output)
+  | Species        1: Confinement radius =              6.000000000000000 AA, multipole_radius_free =              6.037543304919106 AA.
+  | Species        1: outer_partition_radius set to              6.037543304919106 AA .
+  | Species        2: Confinement radius =              6.000000000000000 AA, multipole_radius_free =              6.017481105609900 AA.
+  | Species        2: outer_partition_radius set to              6.017481105609900 AA .
+  | The sparse table of interatomic distances needs      16122.40 kbyte instead of     19971.20 kbyte of memory.
+  | Net number of integration points:   115756
+  | of which are non-zero points    :    89742
+  | Numerical average free-atom electrostatic potential    :    -20.96491336 eV
+  Available memory per node after initialize_grid_storage_p1 [GB]:    371.17
+  Renormalizing the initial density to the exact electron count on the 3D integration grid.
+  | Initial density: Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0001053936
+  | Charge integration error                      :       0.0001053936
+  | Normalization factor for density and gradient :       0.9999990419
+  Renormalizing the free-atom superposition density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (for free atoms superposition) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0001053936
+  | Charge integration error                      :       0.0001053936
+  | Normalization factor for density and gradient :       0.9999990419
+  Obtaining max. number of non-zero basis functions in each batch (get_n_compute_maxes).
+  | Maximal number of non-zero basis functions:     1716 in task     0
+  | Maximal number of non-zero basis functions:     1744 in task     1
+  | Maximal number of non-zero basis functions:     1720 in task     2
+  | Maximal number of non-zero basis functions:     1755 in task     3
+  | Maximal number of non-zero basis functions:     1718 in task     4
+  | Maximal number of non-zero basis functions:     1747 in task     5
+  | Maximal number of non-zero basis functions:     1753 in task     6
+  | Maximal number of non-zero basis functions:     1756 in task     7
+  | Maximal number of non-zero basis functions:     1743 in task     8
+  | Maximal number of non-zero basis functions:     1764 in task     9
+  | Maximal number of non-zero basis functions:     1730 in task    10
+  | Maximal number of non-zero basis functions:     1721 in task    11
+  | Maximal number of non-zero basis functions:     1729 in task    12
+  | Maximal number of non-zero basis functions:     1707 in task    13
+  | Maximal number of non-zero basis functions:     1728 in task    14
+  | Maximal number of non-zero basis functions:     1724 in task    15
+  | Maximal number of non-zero basis functions:     1708 in task    16
+  | Maximal number of non-zero basis functions:     1730 in task    17
+  | Maximal number of non-zero basis functions:     1701 in task    18
+  | Maximal number of non-zero basis functions:     1739 in task    19
+  | Maximal number of non-zero basis functions:     1750 in task    20
+  | Maximal number of non-zero basis functions:     1713 in task    21
+  | Maximal number of non-zero basis functions:     1715 in task    22
+  | Maximal number of non-zero basis functions:     1794 in task    23
+  Available memory per node after get_n_compute_maxes_p1 [GB]:    371.08
+  Allocating        1.442 MB for KS_eigenvector_complex
+  Available memory per node after allocate_matrices [GB]:    371.08
+  Available memory per node after init_comm_sparse_local_matrix_scalapack [GB]:    371.08
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       38.476 s, elapsed       42.275 s
+  Available memory per node after integrate hamiltonian matrix [GB]:    367.59
+  Integrating overlap matrix.
+  Time summed over all CPUs for integration: real work       33.301 s, elapsed       35.073 s
+  Available memory per node after integrate ovlp matrix [GB]:    365.38
+  Available memory per node after save_overlap_scalapack [GB]:    365.38
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Singularity check in k-point 24, task 0 (analysis for other k-points/tasks may follow below):
+  Overlap matrix is not singular
+  | Lowest and highest eigenvalues :  0.1242E-03,  0.1526E+02
+  Finished singularity check of overlap matrix
+  | Time :     0.003 s
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -6.34515710 eV
+  Available memory per node after advance_KS_solution [GB]:    364.80
+  Writing Kohn-Sham eigenvalues.
+  K-point:       1 at    0.000000    0.000000    0.000000 (in units of recip. lattice)
+
+  State    Occupation    Eigenvalue [Ha]    Eigenvalue [eV]
+      1       2.00000       -3697.990847      -100627.45080
+      2       2.00000        -611.556022       -16641.28606
+      3       2.00000        -521.763715       -14197.91306
+      4       2.00000        -521.763715       -14197.91306
+      5       2.00000        -521.763715       -14197.91306
+      6       2.00000        -145.353274        -3955.26383
+      7       2.00000        -120.342921        -3274.69748
+      8       2.00000        -120.342921        -3274.69748
+      9       2.00000        -120.342921        -3274.69748
+     10       2.00000         -95.377432        -2595.35196
+     11       2.00000         -95.377432        -2595.35196
+     12       2.00000         -95.377432        -2595.35196
+     13       2.00000         -95.377431        -2595.35196
+     14       2.00000         -95.377431        -2595.35196
+     15       2.00000         -33.198531         -903.37800
+     16       2.00000         -25.067894         -682.13210
+     17       2.00000         -25.067894         -682.13210
+     18       2.00000         -25.067894         -682.13210
+     19       2.00000         -24.441160         -665.07780
+     20       2.00000         -24.441160         -665.07780
+     21       2.00000         -24.420269         -664.50933
+     22       2.00000         -15.808786         -430.17897
+     23       2.00000         -15.808786         -430.17897
+     24       2.00000         -15.808786         -430.17897
+     25       2.00000         -15.808782         -430.17883
+     26       2.00000         -15.808782         -430.17883
+     27       2.00000          -5.791784         -157.60245
+     28       2.00000          -5.617544         -152.86115
+     29       2.00000          -5.617538         -152.86098
+     30       2.00000          -5.617538         -152.86098
+     31       2.00000          -5.617538         -152.86098
+     32       2.00000          -5.617534         -152.86088
+     33       2.00000          -5.617534         -152.86088
+     34       2.00000          -5.617534         -152.86088
+     35       2.00000          -3.517417          -95.71380
+     36       2.00000          -3.517417          -95.71380
+     37       2.00000          -3.517417          -95.71380
+     38       2.00000          -1.203298          -32.74341
+     39       2.00000          -1.154423          -31.41344
+     40       2.00000          -1.117119          -30.39837
+     41       2.00000          -1.001363          -27.24846
+     42       2.00000          -1.001363          -27.24846
+     43       2.00000          -1.001363          -27.24846
+     44       2.00000          -0.996910          -27.12730
+     45       2.00000          -0.996910          -27.12730
+     46       2.00000          -0.507289          -13.80403
+     47       2.00000          -0.491263          -13.36796
+     48       2.00000          -0.491263          -13.36796
+     49       2.00000          -0.491263          -13.36796
+     50       2.00000          -0.486953          -13.25067
+     51       2.00000          -0.486953          -13.25067
+     52       2.00000          -0.486953          -13.25067
+     53       2.00000          -0.435792          -11.85851
+     54       2.00000          -0.435792          -11.85851
+     55       2.00000          -0.435792          -11.85851
+     56       0.00000          -0.031140           -0.84737
+     57       0.00000          -0.031140           -0.84737
+     58       0.00000          -0.031140           -0.84737
+     59       0.00000           0.243470            6.62516
+     60       0.00000           0.243470            6.62516
+     61       0.00000           0.331793            9.02853
+     62       0.00000           0.357008            9.71469
+     63       0.00000           0.357008            9.71469
+     64       0.00000           0.357008            9.71469
+     65       0.00000           0.503374           13.69751
+     66       0.00000           0.503374           13.69751
+     67       0.00000           0.503374           13.69751
+     68       0.00000           0.660238           17.96600
+     69       0.00000           0.720249           19.59896
+     70       0.00000           0.720249           19.59896
+     71       0.00000           0.720249           19.59896
+     72       0.00000           0.865577           23.55355
+     73       0.00000           0.865577           23.55355
+
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -9.73936454 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:     110 at    0.428571    0.142857    0.714286 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -2.95094967 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      6.78841487 eV between HOMO at k-point 110 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      6.92207095 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+  Calculating total energy contributions from superposition of free atom densities.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14375.44411621 Ha     -391175.73720438 eV
+  | XC energy correction          :        -432.54216463 Ha      -11770.07115427 eV
+  | XC potential correction       :         565.19349128 Ha       15379.69740806 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :          -0.00000000 Ha          -0.00000000 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.97074388 Ha     -617316.67266736 eV
+  | Total energy, T -> 0          :      -22685.97074388 Ha     -617316.67266736 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.97074388 Ha     -617316.67266736 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25789.15070067 Ha      701758.49564437 eV
+  | Electrostatic energy          :      -48042.57927991 Ha    -1307305.09715747 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :           0.00000000 Ha           0.00000000 eV
+  | Sum of eigenvalues per atom                           :      -97793.93430109 eV
+  | Total energy (T->0) per atom                          :     -154329.16816684 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154329.16816684 eV
+  Initialize hartree_potential_storage
+  Max. number of atoms included in rho_multipole:            4
+
+  End scf initialization - timings             :  max(cpu_time)    wall_clock(cpu1)
+  | Time for scf. initialization                :        3.872 s           3.888 s
+  | Boundary condition initialization           :        0.137 s           0.279 s
+  | Integration                                 :        3.239 s           3.252 s
+  | Solution of K.-S. eqns.                     :        0.098 s           0.099 s
+  | Grid partitioning                           :        0.115 s           0.115 s
+  | Preloading free-atom quantities on grid     :        0.393 s           0.395 s
+  | Free-atom superposition energy              :        0.024 s           0.025 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       19.698 MB (on task  0)
+  |   Maximum:       19.904 MB (on task  1)
+  |   Average:       19.732 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       44.745 MB (on task 18 after allocating wave)
+  |   Maximum:       47.387 MB (on task 23 after allocating wave)
+  |   Average:       45.692 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+  Available memory after initialize_scf [GB]:    365.22
+  Available memory after allocating mixing [GB]:    365.22
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       39.196 s, elapsed       41.500 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   8.526513E-14
+
+  Time for density update prior                :  max(cpu_time)    wall_clock(cpu1)
+  | self-consistency iterative process          :        1.753 s           1.760 s
+  Available memory before start of SCF loop [GB]:    361.30
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    1
+
+  Date     :  20261229, Time     :  045639.097
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    361.30
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.369546E-12
+  | Sum of charges compensated after spline to logarithmic grids =  -0.317273E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.369558E-12
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.066 s, elapsed        0.070 s
+  | RMS charge density error from multipole expansion :   0.446339E-03
+  | Average real-space part of the electrostatic potential :      0.07538117 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       43.034 s, elapsed       47.956 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -6.28106239 eV
+  Writing Kohn-Sham eigenvalues.
+  K-point:       1 at    0.000000    0.000000    0.000000 (in units of recip. lattice)
+
+  State    Occupation    Eigenvalue [Ha]    Eigenvalue [eV]
+      1       2.00000       -3698.002979      -100627.78095
+      2       2.00000        -611.567817       -16641.60701
+      3       2.00000        -521.775543       -14198.23493
+      4       2.00000        -521.775543       -14198.23493
+      5       2.00000        -521.775543       -14198.23493
+      6       2.00000        -145.364706        -3955.57491
+      7       2.00000        -120.354349        -3275.00848
+      8       2.00000        -120.354349        -3275.00848
+      9       2.00000        -120.354349        -3275.00848
+     10       2.00000         -95.388899        -2595.66400
+     11       2.00000         -95.388899        -2595.66400
+     12       2.00000         -95.388897        -2595.66396
+     13       2.00000         -95.388897        -2595.66396
+     14       2.00000         -95.388897        -2595.66396
+     15       2.00000         -33.209451         -903.67515
+     16       2.00000         -25.078756         -682.42767
+     17       2.00000         -25.078756         -682.42767
+     18       2.00000         -25.078756         -682.42767
+     19       2.00000         -24.417543         -664.43515
+     20       2.00000         -24.417543         -664.43515
+     21       2.00000         -24.387908         -663.62874
+     22       2.00000         -15.819599         -430.47320
+     23       2.00000         -15.819599         -430.47320
+     24       2.00000         -15.819598         -430.47316
+     25       2.00000         -15.819598         -430.47316
+     26       2.00000         -15.819598         -430.47316
+     27       2.00000          -5.801626         -157.87027
+     28       2.00000          -5.628302         -153.15389
+     29       2.00000          -5.628300         -153.15385
+     30       2.00000          -5.628300         -153.15385
+     31       2.00000          -5.628300         -153.15385
+     32       2.00000          -5.628300         -153.15385
+     33       2.00000          -5.628300         -153.15385
+     34       2.00000          -5.628300         -153.15385
+     35       2.00000          -3.526992          -95.97433
+     36       2.00000          -3.526992          -95.97433
+     37       2.00000          -3.526992          -95.97433
+     38       2.00000          -1.192662          -32.45399
+     39       2.00000          -1.143481          -31.11570
+     40       2.00000          -1.101291          -29.96765
+     41       2.00000          -1.009875          -27.48011
+     42       2.00000          -1.009875          -27.48011
+     43       2.00000          -1.009875          -27.48011
+     44       2.00000          -1.005644          -27.36497
+     45       2.00000          -1.005644          -27.36497
+     46       2.00000          -0.510516          -13.89184
+     47       2.00000          -0.481897          -13.11308
+     48       2.00000          -0.481897          -13.11308
+     49       2.00000          -0.481897          -13.11308
+     50       2.00000          -0.475247          -12.93214
+     51       2.00000          -0.475247          -12.93214
+     52       2.00000          -0.475247          -12.93214
+     53       2.00000          -0.422528          -11.49758
+     54       2.00000          -0.422528          -11.49758
+     55       2.00000          -0.422528          -11.49758
+     56       0.00000          -0.032227           -0.87695
+     57       0.00000          -0.032227           -0.87695
+     58       0.00000          -0.032227           -0.87695
+     59       0.00000           0.243333            6.62142
+     60       0.00000           0.243333            6.62142
+     61       0.00000           0.333573            9.07698
+     62       0.00000           0.360629            9.81322
+     63       0.00000           0.360629            9.81322
+     64       0.00000           0.360629            9.81322
+     65       0.00000           0.506951           13.79485
+     66       0.00000           0.506951           13.79485
+     67       0.00000           0.506951           13.79485
+     68       0.00000           0.659459           17.94480
+     69       0.00000           0.715914           19.48100
+     70       0.00000           0.715914           19.48100
+     71       0.00000           0.715914           19.48100
+     72       0.00000           0.866904           23.58967
+     73       0.00000           0.866904           23.58967
+
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -9.58275816 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      46 at    0.142857    0.428571    0.714286 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -2.97936663 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      6.60339153 eV between HOMO at k-point 46 and LUMO at k-point 73
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      6.67340808 eV for k_point 73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14375.84366389 Ha     -391186.60945005 eV
+  | XC energy correction          :        -432.58736667 Ha      -11771.30116421 eV
+  | XC potential correction       :         565.25173358 Ha       15381.28226161 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           0.41382636 Ha          11.26078816 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.94342494 Ha     -617315.92928126 eV
+  | Total energy, T -> 0          :      -22685.94342494 Ha     -617315.92928126 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.94342494 Ha     -617315.92928126 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25789.37339592 Ha      701764.55549044 eV
+  | Electrostatic energy          :      -48042.72945419 Ha    -1307309.18360749 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00002592 Ha          -0.00070521 eV
+  | Sum of eigenvalues per atom                           :      -97796.65236251 eV
+  | Total energy (T->0) per atom                          :     -154328.98232032 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.98232032 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       42.559 s, elapsed       45.422 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   9.947598E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.3934E+00
+  | Change of unmixed KS density  :  0.6051E+03
+  | Change of sum of eigenvalues  : -0.1087E+02 eV
+  | Change of total energy        :  0.7434E+00 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     1       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.079 s           4.094 s
+  | Charge density update                       :        1.917 s           1.924 s
+  | Density mixing                              :        0.000 s           0.000 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.071 s           0.072 s
+  | Integration                                 :        2.008 s           2.015 s
+  | Solution of K.-S. eqns.                     :        0.079 s           0.080 s
+  | Total energy evaluation                     :        0.001 s           0.001 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.366 MB (on task  9)
+  |   Maximum:       22.603 MB (on task  1)
+  |   Average:       22.419 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.240 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.229 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.317 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    2
+
+  Date     :  20261229, Time     :  045643.192
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    354.47
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.287056E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.215225E-06
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.279676E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.071 s, elapsed        0.074 s
+  | RMS charge density error from multipole expansion :   0.312053E-02
+  | Average real-space part of the electrostatic potential :      0.50593732 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       44.718 s, elapsed       48.797 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.002 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.61123691 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -8.09690266 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.12557116 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.97133150 eV between HOMO at k-point 73 and LUMO at k-point 73
+  | This appears to be a direct band gap.
+
+  Checking to see if s.c.f. parameters should be adjusted.
+  The system likely has a gap. Increased the default Pulay mixing parameter (charge_mix_param). Value:   0.200000 .
+  Kept the default occupation width. Value:   0.010000 eV.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.13404056 Ha     -391248.93377028 eV
+  | XC energy correction          :        -432.84260513 Ha      -11778.24655611 eV
+  | XC potential correction       :         565.58044905 Ha       15390.22706477 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.71092626 Ha          73.76805677 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.86322470 Ha     -617313.74692163 eV
+  | Total energy, T -> 0          :      -22685.86322470 Ha     -617313.74692163 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.86322470 Ha     -617313.74692163 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.48391607 Ha      701794.77428134 eV
+  | Electrostatic energy          :      -48043.50453564 Ha    -1307330.27464685 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00019341 Ha          -0.00526285 eV
+  | Sum of eigenvalues per atom                           :      -97812.23344257 eV
+  | Total energy (T->0) per atom                          :     -154328.43673041 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.43673041 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       40.286 s, elapsed       42.889 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   9.947598E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.3369E+00
+  | Change of unmixed KS density  :  0.4045E-01
+  | Change of sum of eigenvalues  : -0.6232E+02 eV
+  | Change of total energy        :  0.2182E+01 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     2       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.007 s           4.026 s
+  | Charge density update                       :        1.810 s           1.818 s
+  | Density mixing                              :        0.001 s           0.000 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.075 s           0.076 s
+  | Integration                                 :        2.041 s           2.050 s
+  | Solution of K.-S. eqns.                     :        0.079 s           0.079 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.367 MB (on task  9)
+  |   Maximum:       22.604 MB (on task  1)
+  |   Average:       22.420 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.241 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.230 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.318 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    3
+
+  Date     :  20261229, Time     :  045647.218
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    357.68
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.661310E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.971568E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.665123E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.074 s, elapsed        0.077 s
+  | RMS charge density error from multipole expansion :   0.403207E-02
+  | Average real-space part of the electrostatic potential :      0.49482067 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       41.514 s, elapsed       45.233 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.002 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.82895215 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -8.54029519 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.11760911 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      5.42268608 eV between HOMO at k-point 73 and LUMO at k-point 73
+  | This appears to be a direct band gap.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14377.49284696 Ha     -391231.48600475 eV
+  | XC energy correction          :        -432.78383588 Ha      -11776.64736358 eV
+  | XC potential correction       :         565.50453359 Ha       15388.16130002 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.08104631 Ha          56.62815128 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.86905726 Ha     -617313.90563380 eV
+  | Total energy, T -> 0          :      -22685.86905726 Ha     -617313.90563380 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.86905726 Ha     -617313.90563380 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.17026696 Ha      701786.23945482 eV
+  | Electrostatic energy          :      -48043.25548834 Ha    -1307323.49772504 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00028256 Ha          -0.00768881 eV
+  | Sum of eigenvalues per atom                           :      -97807.87150119 eV
+  | Total energy (T->0) per atom                          :     -154328.47640845 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.47640845 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       40.235 s, elapsed       43.580 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   2.842171E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.9815E-01
+  | Change of unmixed KS density  :  0.2391E+00
+  | Change of sum of eigenvalues  :  0.1745E+02 eV
+  | Change of total energy        : -0.1587E+00 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     3       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.887 s           3.905 s
+  | Charge density update                       :        1.837 s           1.845 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.079 s           0.079 s
+  | Integration                                 :        1.891 s           1.901 s
+  | Solution of K.-S. eqns.                     :        0.077 s           0.077 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.367 MB (on task  9)
+  |   Maximum:       22.604 MB (on task  1)
+  |   Average:       22.420 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.241 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.230 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.318 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    4
+
+  Date     :  20261229, Time     :  045651.124
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    361.52
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =   0.368720E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.428743E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =   0.371057E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.075 s, elapsed        0.077 s
+  | RMS charge density error from multipole expansion :   0.577456E-02
+  | Average real-space part of the electrostatic potential :      0.62388914 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       44.076 s, elapsed       49.973 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.75421998 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -8.36071247 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      23 at    0.000000    0.714286    0.714286 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.14772749 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      5.21298498 eV between HOMO at k-point 23 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      5.21298499 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14377.62476501 Ha     -391235.07567731 eV
+  | XC energy correction          :        -432.81308650 Ha      -11777.44331341 eV
+  | XC potential correction       :         565.54175934 Ha       15389.17426425 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.20988616 Ha          60.13406189 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.86416032 Ha     -617313.77238134 eV
+  | Total energy, T -> 0          :      -22685.86416032 Ha     -617313.77238134 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.86416032 Ha     -617313.77238134 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.19336789 Ha      701786.86806293 eV
+  | Electrostatic energy          :      -48043.24444171 Ha    -1307323.19713086 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00041287 Ha          -0.01123486 eV
+  | Sum of eigenvalues per atom                           :      -97808.76891933 eV
+  | Total energy (T->0) per atom                          :     -154328.44309534 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.44309534 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       40.527 s, elapsed       44.941 s
+  Integration grid: deviation in total charge (<rho> - N_e) =  -1.421085E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.1096E+00
+  | Change of unmixed KS density  :  0.6929E-01
+  | Change of sum of eigenvalues  : -0.3590E+01 eV
+  | Change of total energy        :  0.1333E+00 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     4       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.145 s           4.164 s
+  | Charge density update                       :        1.895 s           1.904 s
+  | Density mixing                              :        0.001 s           0.000 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.079 s           0.079 s
+  | Integration                                 :        2.089 s           2.099 s
+  | Solution of K.-S. eqns.                     :        0.079 s           0.079 s
+  | Total energy evaluation                     :        0.000 s           0.001 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.367 MB (on task  9)
+  |   Maximum:       22.605 MB (on task  1)
+  |   Average:       22.420 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.242 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.230 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.318 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    5
+
+  Date     :  20261229, Time     :  045655.288
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    365.65
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.924137E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.329412E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.930901E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.075 s, elapsed        0.078 s
+  | RMS charge density error from multipole expansion :   0.723180E-02
+  | Average real-space part of the electrostatic potential :      0.76640159 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       42.071 s, elapsed       48.429 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.54298598 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.90853628 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      23 at    0.000000    0.714286    0.714286 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17743568 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.73110060 eV between HOMO at k-point 23 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.73110062 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.05416100 Ha     -391246.76013686 eV
+  | XC energy correction          :        -432.86922994 Ha      -11778.97105422 eV
+  | XC potential correction       :         565.61351721 Ha       15391.12689531 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.62846685 Ha          71.52422206 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85936120 Ha     -617313.64179047 eV
+  | Total energy, T -> 0          :      -22685.85936120 Ha     -617313.64179047 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85936120 Ha     -617313.64179047 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.30903327 Ha      701790.01547809 eV
+  | Electrostatic energy          :      -48043.29916452 Ha    -1307324.68621435 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00050745 Ha          -0.01380851 eV
+  | Sum of eigenvalues per atom                           :      -97811.69003421 eV
+  | Total energy (T->0) per atom                          :     -154328.41044762 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.41044762 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       38.973 s, elapsed       42.434 s
+  Integration grid: deviation in total charge (<rho> - N_e) =  -1.421085E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.8526E-01
+  | Change of unmixed KS density  :  0.2103E-01
+  | Change of sum of eigenvalues  : -0.1168E+02 eV
+  | Change of total energy        :  0.1306E+00 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     5       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.979 s           3.995 s
+  | Charge density update                       :        1.793 s           1.799 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.080 s           0.080 s
+  | Integration                                 :        2.026 s           2.035 s
+  | Solution of K.-S. eqns.                     :        0.078 s           0.078 s
+  | Total energy evaluation                     :        0.000 s           0.001 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.368 MB (on task  9)
+  |   Maximum:       22.605 MB (on task  1)
+  |   Average:       22.420 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.242 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.231 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.319 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    6
+
+  Date     :  20261229, Time     :  045659.283
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    362.77
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.715425E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.337068E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.699437E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.073 s, elapsed        0.075 s
+  | RMS charge density error from multipole expansion :   0.749441E-02
+  | Average real-space part of the electrostatic potential :      0.79465653 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       38.650 s, elapsed       41.570 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.50765870 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.83472386 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.18059355 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.65413031 eV between HOMO at k-point 73 and LUMO at k-point 73
+  | This appears to be a direct band gap.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.21863670 Ha     -391251.23574827 eV
+  | XC energy correction          :        -432.87816707 Ha      -11779.21424589 eV
+  | XC potential correction       :         565.62475726 Ha       15391.43275244 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79075765 Ha          75.94037960 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85924317 Ha     -617313.63857889 eV
+  | Total energy, T -> 0          :      -22685.85924317 Ha     -617313.63857889 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85924317 Ha     -617313.63857889 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.25055358 Ha      701788.42416477 eV
+  | Electrostatic energy          :      -48043.23162968 Ha    -1307322.84849778 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051954 Ha          -0.01413727 eV
+  | Sum of eigenvalues per atom                           :      -97812.80893707 eV
+  | Total energy (T->0) per atom                          :     -154328.40964472 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40964472 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       39.353 s, elapsed       43.064 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   7.105427E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.1393E-01
+  | Change of unmixed KS density  :  0.5566E-01
+  | Change of sum of eigenvalues  : -0.4476E+01 eV
+  | Change of total energy        :  0.3212E-02 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     6       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.715 s           3.730 s
+  | Charge density update                       :        1.818 s           1.825 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.077 s           0.077 s
+  | Integration                                 :        1.742 s           1.749 s
+  | Solution of K.-S. eqns.                     :        0.075 s           0.075 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.368 MB (on task  9)
+  |   Maximum:       22.605 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.242 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.231 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.319 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    7
+
+  Date     :  20261229, Time     :  045703.013
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    354.96
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.724280E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347614E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.735226E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.072 s, elapsed        0.076 s
+  | RMS charge density error from multipole expansion :   0.752272E-02
+  | Average real-space part of the electrostatic potential :      0.79944106 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       41.017 s, elapsed       42.975 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.002 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49357880 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.80721116 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17994645 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.62726471 eV between HOMO at k-point 73 and LUMO at k-point 73
+  | This appears to be a direct band gap.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.25029937 Ha     -391252.09733334 eV
+  | XC energy correction          :        -432.87971925 Ha      -11779.25648285 eV
+  | XC potential correction       :         565.62669195 Ha       15391.48539811 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.82204728 Ha          76.79181372 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923370 Ha     -617313.63832113 eV
+  | Total energy, T -> 0          :      -22685.85923370 Ha     -617313.63832113 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923370 Ha     -617313.63832113 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.23092114 Ha      701787.88993897 eV
+  | Electrostatic energy          :      -48043.21043559 Ha    -1307322.27177725 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051782 Ha          -0.01409059 eV
+  | Sum of eigenvalues per atom                           :      -97813.02433333 eV
+  | Total energy (T->0) per atom                          :     -154328.40958028 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40958028 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       39.408 s, elapsed       42.859 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   5.684342E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.5097E-02
+  | Change of unmixed KS density  :  0.8894E-02
+  | Change of sum of eigenvalues  : -0.8616E+00 eV
+  | Change of total energy        :  0.2578E-03 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     7       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.766 s           3.782 s
+  | Charge density update                       :        1.807 s           1.816 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.078 s           0.078 s
+  | Integration                                 :        1.801 s           1.807 s
+  | Solution of K.-S. eqns.                     :        0.077 s           0.078 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.368 MB (on task  9)
+  |   Maximum:       22.605 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.242 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.231 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.319 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    8
+
+  Date     :  20261229, Time     :  045706.795
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    366.26
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.150550E-12
+  | Sum of charges compensated after spline to logarithmic grids =  -0.348739E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.150833E-12
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.073 s, elapsed        0.076 s
+  | RMS charge density error from multipole expansion :   0.750720E-02
+  | Average real-space part of the electrostatic potential :      0.79841629 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       40.966 s, elapsed       45.431 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49512686 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81129644 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17895728 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63233916 eV between HOMO at k-point 73 and LUMO at k-point 73
+  | This appears to be a direct band gap.
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.23167858 Ha     -391251.59063589 eV
+  | XC energy correction          :        -432.87960426 Ha      -11779.25335379 eV
+  | XC potential correction       :         565.62655697 Ha       15391.48172506 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.80344679 Ha          76.28566854 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923340 Ha     -617313.63831286 eV
+  | Total energy, T -> 0          :      -22685.85923340 Ha     -617313.63831286 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923340 Ha     -617313.63831286 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.23737518 Ha      701788.06556224 eV
+  | Electrostatic energy          :      -48043.21700431 Ha    -1307322.45052131 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051610 Ha          -0.01404370 eV
+  | Sum of eigenvalues per atom                           :      -97812.89765897 eV
+  | Total energy (T->0) per atom                          :     -154328.40957822 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957822 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       40.023 s, elapsed       42.308 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   1.421085E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.8138E-03
+  | Change of unmixed KS density  :  0.4313E-02
+  | Change of sum of eigenvalues  :  0.5067E+00 eV
+  | Change of total energy        :  0.8265E-05 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     8       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.843 s           3.862 s
+  | Charge density update                       :        1.784 s           1.792 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.078 s           0.078 s
+  | Integration                                 :        1.900 s           1.910 s
+  | Solution of K.-S. eqns.                     :        0.078 s           0.078 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.368 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.231 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.319 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #    9
+
+  Date     :  20261229, Time     :  045710.658
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    368.27
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.164424E-12
+  | Sum of charges compensated after spline to logarithmic grids =  -0.348179E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.164879E-12
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.075 s, elapsed        0.077 s
+  | RMS charge density error from multipole expansion :   0.750584E-02
+  | Average real-space part of the electrostatic potential :      0.79846630 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       42.750 s, elapsed       45.958 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49561466 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81263249 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17859684 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63403565 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63403565 eV for k_point 73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22444099 Ha     -391251.39369104 eV
+  | XC energy correction          :        -432.87973916 Ha      -11779.25702453 eV
+  | XC potential correction       :         565.62673436 Ha       15391.48655216 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79616676 Ha          76.08756871 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923335 Ha     -617313.63831147 eV
+  | Total energy, T -> 0          :      -22685.85923335 Ha     -617313.63831147 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923335 Ha     -617313.63831147 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24111455 Ha      701788.16731571 eV
+  | Electrostatic energy          :      -48043.22060874 Ha    -1307322.54860264 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051569 Ha          -0.01403276 eV
+  | Sum of eigenvalues per atom                           :      -97812.84842276 eV
+  | Total energy (T->0) per atom                          :     -154328.40957787 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957787 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       43.155 s, elapsed       46.216 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   4.263256E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.3109E-03
+  | Change of unmixed KS density  :  0.5165E-03
+  | Change of sum of eigenvalues  :  0.1969E+00 eV
+  | Change of total energy        :  0.1395E-05 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #     9       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.032 s           4.051 s
+  | Charge density update                       :        1.949 s           1.958 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.079 s           0.080 s
+  | Integration                                 :        1.922 s           1.931 s
+  | Solution of K.-S. eqns.                     :        0.079 s           0.080 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   10
+
+  Date     :  20261229, Time     :  045714.709
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    354.13
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.236089E-12
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347555E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.235437E-12
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.073 s, elapsed        0.075 s
+  | RMS charge density error from multipole expansion :   0.750704E-02
+  | Average real-space part of the electrostatic potential :      0.79857211 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       43.288 s, elapsed       48.291 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49561459 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81251454 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17871464 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63379990 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63379990 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22711588 Ha     -391251.46647864 eV
+  | XC energy correction          :        -432.87973594 Ha      -11779.25693681 eV
+  | XC potential correction       :         565.62672846 Ha       15391.48639158 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79884434 Ha          76.16042945 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831120 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831120 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831120 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24085242 Ha      701788.16018284 eV
+  | Electrostatic energy          :      -48043.22034982 Ha    -1307322.54155723 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051571 Ha          -0.01403324 eV
+  | Sum of eigenvalues per atom                           :      -97812.86661966 eV
+  | Total energy (T->0) per atom                          :     -154328.40957780 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957780 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       42.068 s, elapsed       46.894 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   7.105427E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.8288E-04
+  | Change of unmixed KS density  :  0.2271E-03
+  | Change of sum of eigenvalues  : -0.7279E-01 eV
+  | Change of total energy        :  0.2691E-06 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    10       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.155 s           4.176 s
+  | Charge density update                       :        1.977 s           1.986 s
+  | Density mixing                              :        0.001 s           0.002 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.077 s           0.077 s
+  | Integration                                 :        2.020 s           2.030 s
+  | Solution of K.-S. eqns.                     :        0.079 s           0.079 s
+  | Total energy evaluation                     :        0.000 s           0.001 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   11
+
+  Date     :  20261229, Time     :  045718.885
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    354.42
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.282505E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347558E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.303536E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.074 s, elapsed        0.076 s
+  | RMS charge density error from multipole expansion :   0.750703E-02
+  | Average real-space part of the electrostatic potential :      0.79857013 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       42.756 s, elapsed       46.821 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49561605 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81251749 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17871460 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63380289 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63380289 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22711328 Ha     -391251.46640790 eV
+  | XC energy correction          :        -432.87973513 Ha      -11779.25691480 eV
+  | XC potential correction       :         565.62672743 Ha       15391.48636348 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79884196 Ha          76.16036478 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831120 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831120 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831120 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24084861 Ha      701788.16007916 eV
+  | Electrostatic energy          :      -48043.22034682 Ha    -1307322.54147556 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051571 Ha          -0.01403322 eV
+  | Sum of eigenvalues per atom                           :      -97812.86660197 eV
+  | Total energy (T->0) per atom                          :     -154328.40957780 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957780 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       41.476 s, elapsed       50.126 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   2.842171E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.1538E-04
+  | Change of unmixed KS density  :  0.6834E-04
+  | Change of sum of eigenvalues  :  0.7074E-04 eV
+  | Change of total energy        : -0.3366E-08 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    11       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        4.234 s           4.254 s
+  | Charge density update                       :        2.114 s           2.124 s
+  | Density mixing                              :        0.002 s           0.002 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.077 s           0.077 s
+  | Integration                                 :        1.959 s           1.968 s
+  | Solution of K.-S. eqns.                     :        0.080 s           0.081 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   12
+
+  Date     :  20261229, Time     :  045723.139
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    363.88
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000001
+  | Charge integration error                      :       0.0000000001
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =   0.298002E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347486E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =   0.304766E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.075 s, elapsed        0.079 s
+  | RMS charge density error from multipole expansion :   0.750716E-02
+  | Average real-space part of the electrostatic potential :      0.79859131 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       37.635 s, elapsed       40.199 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.000 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49554790 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81236638 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17872943 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63363696 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63363696 eV for k_point 73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22725929 Ha     -391251.47038101 eV
+  | XC energy correction          :        -432.87974201 Ha      -11779.25710210 eV
+  | XC potential correction       :         565.62673618 Ha       15391.48660161 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79898610 Ha          76.16428693 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831133 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831133 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831133 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24082782 Ha      701788.15951333 eV
+  | Electrostatic energy          :      -48043.22031915 Ha    -1307322.54072257 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051571 Ha          -0.01403314 eV
+  | Sum of eigenvalues per atom                           :      -97812.86759525 eV
+  | Total energy (T->0) per atom                          :     -154328.40957783 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957783 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       35.567 s, elapsed       38.618 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   0.000000E+00
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.1521E-04
+  | Change of unmixed KS density  :  0.6637E-06
+  | Change of sum of eigenvalues  : -0.3973E-02 eV
+  | Change of total energy        : -0.1289E-06 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    12       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.475 s           3.489 s
+  | Charge density update                       :        1.631 s           1.638 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.080 s           0.080 s
+  | Integration                                 :        1.684 s           1.691 s
+  | Solution of K.-S. eqns.                     :        0.076 s           0.077 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   13
+
+  Date     :  20261229, Time     :  045726.628
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    371.26
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.235376E-12
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347481E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.234380E-12
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.074 s, elapsed        0.077 s
+  | RMS charge density error from multipole expansion :   0.750713E-02
+  | Average real-space part of the electrostatic potential :      0.79858717 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       36.526 s, elapsed       39.640 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.003 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.001 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49555957 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81238877 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17873037 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63365840 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63365840 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22730250 Ha     -391251.47155669 eV
+  | XC energy correction          :        -432.87973917 Ha      -11779.25702479 eV
+  | XC potential correction       :         565.62673250 Ha       15391.48650157 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79903014 Ha          76.16548536 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831132 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831132 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831132 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24080107 Ha      701788.15878548 eV
+  | Electrostatic energy          :      -48043.22029524 Ha    -1307322.54007202 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051571 Ha          -0.01403313 eV
+  | Sum of eigenvalues per atom                           :      -97812.86788917 eV
+  | Total energy (T->0) per atom                          :     -154328.40957783 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957783 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       35.887 s, elapsed       39.015 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   4.263256E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.9239E-05
+  | Change of unmixed KS density  :  0.2111E-04
+  | Change of sum of eigenvalues  : -0.1176E-02 eV
+  | Change of total energy        :  0.8316E-08 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    13       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.468 s           3.484 s
+  | Charge density update                       :        1.649 s           1.657 s
+  | Density mixing                              :        0.001 s           0.002 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.079 s           0.079 s
+  | Integration                                 :        1.662 s           1.669 s
+  | Solution of K.-S. eqns.                     :        0.075 s           0.076 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   14
+
+  Date     :  20261229, Time     :  045730.113
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    374.30
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :      -0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.757118E-13
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347468E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.765605E-13
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.071 s, elapsed        0.074 s
+  | RMS charge density error from multipole expansion :   0.750707E-02
+  | Average real-space part of the electrostatic potential :      0.79858229 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       37.361 s, elapsed       40.415 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.000 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49557499 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81242460 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17872537 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63369923 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63369923 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22722997 Ha     -391251.46958305 eV
+  | XC energy correction          :        -432.87973803 Ha      -11779.25699377 eV
+  | XC potential correction       :         565.62673108 Ha       15391.48646295 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79895789 Ha          76.16351932 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831132 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831132 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831132 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24080906 Ha      701788.15900304 eV
+  | Electrostatic energy          :      -48043.22030438 Ha    -1307322.54032059 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051570 Ha          -0.01403299 eV
+  | Sum of eigenvalues per atom                           :      -97812.86739576 eV
+  | Total energy (T->0) per atom                          :     -154328.40957783 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957783 eV
+  Evaluating new KS density using the density matrix
+  Evaluating density matrix
+  Time summed over all CPUs for getting density from density matrix: real work       37.614 s, elapsed       40.404 s
+  Integration grid: deviation in total charge (<rho> - N_e) =   2.842171E-14
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.5567E-05
+  | Change of unmixed KS density  :  0.3224E-05
+  | Change of sum of eigenvalues  :  0.1974E-02 eV
+  | Change of total energy        :  0.3762E-08 eV
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    14       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        3.553 s           3.568 s
+  | Charge density update                       :        1.705 s           1.713 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.001 s
+  | Hartree multipole summation                 :        0.075 s           0.076 s
+  | Integration                                 :        1.694 s           1.701 s
+  | Solution of K.-S. eqns.                     :        0.075 s           0.075 s
+  | Total energy evaluation                     :        0.000 s           0.000 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+------------------------------------------------------------
+          Begin self-consistency iteration #   15
+
+  Date     :  20261229, Time     :  045733.681
+------------------------------------------------------------
+  Pulay mixing of updated and previous charge densities.
+  Available memory per node after mixing [GB]:    371.89
+  Renormalizing the density to the exact electron count on the 3D integration grid.
+  | Formal number of electrons (from input files) :     110.0000000000
+  | Integrated number of electrons on 3D grid     :     110.0000000000
+  | Charge integration error                      :       0.0000000000
+  | Normalization factor for density and gradient :       1.0000000000
+
+  Evaluating partitioned Hartree potential by multipole expansion.
+  | Original multipole sum: apparent total charge =  -0.614943E-15
+  | Sum of charges compensated after spline to logarithmic grids =  -0.347468E-07
+  | Analytical far-field extrapolation by fixed multipoles:
+  | Hartree multipole sum: apparent total charge =  -0.189403E-14
+  Summing up the Hartree potential.
+  Time summed over all CPUs for potential: real work        0.072 s, elapsed        0.075 s
+  | RMS charge density error from multipole expansion :   0.750708E-02
+  | Average real-space part of the electrostatic potential :      0.79858232 eV
+
+  Integrating Hamiltonian matrix: batch-based integration.
+  Time summed over all CPUs for integration: real work       41.209 s, elapsed       44.848 s
+
+  Updating Kohn-Sham eigenvalues and eigenvectors using ELSI and the (modified) LAPACK eigensolver.
+  Starting LAPACK eigensolver
+  Finished Cholesky decomposition
+  | Time :     0.001 s
+  Finished transformation to standard eigenproblem
+  | Time :     0.001 s
+  Finished solving standard eigenproblem
+  | Time :     0.004 s
+  Finished back-transformation of eigenvectors
+  | Time :     0.000 s
+
+  Obtaining occupation numbers and electronic chemical potential using ELSI.
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  | Chemical potential (Fermi level):    -5.49557489 eV
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81242438 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17872540 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63369898 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63369898 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  Total energy components:
+  | Sum of eigenvalues            :      -14378.22723048 Ha     -391251.46959698 eV
+  | XC energy correction          :        -432.87973803 Ha      -11779.25699389 eV
+  | XC potential correction       :         565.62673109 Ha       15391.48646309 eV
+  | Free-atom electrostatic energy:       -8443.17795431 Ha     -229750.56171677 eV
+  | Hartree energy correction     :           2.79895840 Ha          76.16353323 eV
+  | Entropy correction            :          -0.00000000 Ha          -0.00000000 eV
+  | ---------------------------
+  | Total energy                  :      -22685.85923334 Ha     -617313.63831133 eV
+  | Total energy, T -> 0          :      -22685.85923334 Ha     -617313.63831133 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :      -22685.85923334 Ha     -617313.63831133 eV
+
+  Derived energy quantities:
+  | Kinetic energy                :       25790.24080896 Ha      701788.15900015 eV
+  | Electrostatic energy          :      -48043.22030427 Ha    -1307322.54031758 eV
+  | Energy correction for multipole
+  | error in Hartree potential    :          -0.00051570 Ha          -0.01403299 eV
+  | Sum of eigenvalues per atom                           :      -97812.86739925 eV
+  | Total energy (T->0) per atom                          :     -154328.40957783 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy per atom                       :     -154328.40957783 eV
+
+  Self-consistency convergence accuracy:
+  | Change of charge density      :  0.3543E-07
+  | Change of unmixed KS density  :  0.4868E-05
+  | Change of sum of eigenvalues  : -0.1393E-04 eV
+  | Change of total energy        : -0.4356E-08 eV
+
+  Writing Kohn-Sham eigenvalues.
+  K-point:       1 at    0.000000    0.000000    0.000000 (in units of recip. lattice)
+
+  State    Occupation    Eigenvalue [Ha]    Eigenvalue [eV]
+      1       2.00000       -3698.065080      -100629.47080
+      2       2.00000        -611.627859       -16643.24084
+      3       2.00000        -521.835755       -14199.87337
+      4       2.00000        -521.835755       -14199.87337
+      5       2.00000        -521.835755       -14199.87337
+      6       2.00000        -145.425699        -3957.23462
+      7       2.00000        -120.415393        -3276.66957
+      8       2.00000        -120.415393        -3276.66957
+      9       2.00000        -120.415393        -3276.66957
+     10       2.00000         -95.449645        -2597.31698
+     11       2.00000         -95.449645        -2597.31698
+     12       2.00000         -95.449612        -2597.31608
+     13       2.00000         -95.449612        -2597.31608
+     14       2.00000         -95.449612        -2597.31608
+     15       2.00000         -33.272003         -905.37726
+     16       2.00000         -25.141460         -684.13392
+     17       2.00000         -25.141460         -684.13392
+     18       2.00000         -25.141460         -684.13392
+     19       2.00000         -24.305360         -661.38250
+     20       2.00000         -24.305360         -661.38250
+     21       2.00000         -24.239422         -659.58822
+     22       2.00000         -15.882422         -432.18270
+     23       2.00000         -15.882422         -432.18270
+     24       2.00000         -15.882306         -432.17953
+     25       2.00000         -15.882306         -432.17953
+     26       2.00000         -15.882306         -432.17953
+     27       2.00000          -5.866531         -159.63643
+     28       2.00000          -5.691187         -154.86507
+     29       2.00000          -5.691187         -154.86507
+     30       2.00000          -5.691187         -154.86507
+     31       2.00000          -5.691125         -154.86338
+     32       2.00000          -5.691125         -154.86338
+     33       2.00000          -5.691125         -154.86338
+     34       2.00000          -5.691044         -154.86120
+     35       2.00000          -3.592900          -97.76780
+     36       2.00000          -3.592900          -97.76780
+     37       2.00000          -3.592900          -97.76779
+     38       2.00000          -1.125622          -30.62972
+     39       2.00000          -1.073502          -29.21148
+     40       2.00000          -1.073502          -29.21148
+     41       2.00000          -1.073502          -29.21148
+     42       2.00000          -1.072217          -29.17651
+     43       2.00000          -1.070857          -29.13951
+     44       2.00000          -1.070857          -29.13951
+     45       2.00000          -0.993423          -27.03241
+     46       2.00000          -0.538097          -14.64235
+     47       2.00000          -0.422469          -11.49598
+     48       2.00000          -0.422469          -11.49598
+     49       2.00000          -0.422469          -11.49598
+     50       2.00000          -0.404814          -11.01554
+     51       2.00000          -0.404814          -11.01554
+     52       2.00000          -0.404814          -11.01554
+     53       2.00000          -0.336601           -9.15937
+     54       2.00000          -0.336601           -9.15937
+     55       2.00000          -0.336601           -9.15937
+     56       0.00000          -0.037851           -1.02997
+     57       0.00000          -0.037851           -1.02997
+     58       0.00000          -0.037851           -1.02997
+     59       0.00000           0.248331            6.75742
+     60       0.00000           0.248331            6.75742
+     61       0.00000           0.348958            9.49563
+     62       0.00000           0.388641           10.57547
+     63       0.00000           0.388641           10.57547
+     64       0.00000           0.388641           10.57547
+     65       0.00000           0.528600           14.38393
+     66       0.00000           0.528600           14.38393
+     67       0.00000           0.528600           14.38393
+     68       0.00000           0.647001           17.60580
+     69       0.00000           0.682795           18.57981
+     70       0.00000           0.682795           18.57981
+     71       0.00000           0.682795           18.57981
+     72       0.00000           0.878030           23.89241
+     73       0.00000           0.878030           23.89241
+
+  What follows are estimated values for band gap, HOMO, LUMO, etc.
+  | They are estimated on a discrete k-point grid and not necessarily exact.
+  | For converged numbers, create a DOS and/or band structure plot on a denser k-grid.
+
+  Highest occupied state (VBM) at     -7.81242438 eV (relative to internal zero)
+  | Occupation number:      2.00000000
+  | K-point:      73 at    0.285714    0.285714    0.000000 (in units of recip. lattice)
+
+  Lowest unoccupied state (CBM) at    -3.17872540 eV (relative to internal zero)
+  | Occupation number:      0.00000000
+  | K-point:      64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  The gap value is above 0.2 eV. Unless you are using a very sparse k-point grid,
+  this system is most likely an insulator or a semiconductor.
+  ESTIMATED overall HOMO-LUMO gap:      4.63369898 eV between HOMO at k-point 73 and LUMO at k-point 64
+  | This appears to be an indirect band gap.
+  | Smallest direct gap :      4.63369898 eV for k_point 64 at    0.285714    0.000000    0.285714 (in units of recip. lattice)
+
+  | Chemical Potential                          :    -5.49557489 eV
+  | Note that, for insulating systems, the printed 'chemical potential' value is not uniquely defined.
+  | It can be anywhere in the energy gap, as long as it correctly separates occupied and unoccupied states.
+  | In systems with a gap, the physically relevant chemical potential is the VBM or HOMO.
+
+  Self-consistency cycle converged.
+
+
+------------------------------------------------------------
+  End self-consistency iteration #    15       :  max(cpu_time)    wall_clock(cpu1)
+  | Time for this iteration                     :        2.035 s           2.043 s
+  | Charge density update                       :        0.000 s           0.000 s
+  | Density mixing                              :        0.001 s           0.001 s
+  | Hartree multipole update                    :        0.001 s           0.002 s
+  | Hartree multipole summation                 :        0.077 s           0.077 s
+  | Integration                                 :        1.878 s           1.885 s
+  | Solution of K.-S. eqns.                     :        0.077 s           0.077 s
+  | Total energy evaluation                     :        0.000 s           0.001 s
+
+  Partial memory accounting:
+  | Current value for overall tracked memory usage:
+  |   Minimum:       22.369 MB (on task  9)
+  |   Maximum:       22.606 MB (on task  1)
+  |   Average:       22.421 MB
+  | Peak value for overall tracked memory usage:
+  |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+  |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+  |   Average:       54.320 MB
+  | Largest tracked array allocation so far:
+  |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+  |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+  |   Average:       22.931 MB
+  Note:  These values currently only include a subset of arrays which are explicitly tracked.
+  The "true" memory usage will be greater.
+------------------------------------------------------------
+
+  Energy and forces in a compact form:
+  | Total energy uncorrected      :         -0.617313638311325E+06 eV
+  | Total energy corrected        :         -0.617313638311325E+06 eV  <-- do not rely on this value for anything but (periodic) metals
+  | Electronic free energy        :         -0.617313638311325E+06 eV
+
+  ------------------------------------ 
+  Start decomposition of the XC Energy 
+  ------------------------------------ 
+  X and C from original XC functional choice 
+  Hartree-Fock Energy :          0.000000000 Ha              0.000000000 eV
+  X Energy            :       -426.783818828 Ha         -11613.378592494 eV
+  C Energy            :         -6.095919206 Ha           -165.878401399 eV
+  XC Energy w/o HF    :       -432.879738034 Ha         -11779.256993893 eV
+  Total XC Energy     :       -432.879738034 Ha         -11779.256993893 eV
+  ------------------------------------ 
+  LDA X and C from self-consistent density 
+  X Energy LDA        :       -408.333517568 Ha         -11111.320350792 eV
+  C Energy LDA        :        -10.713818736 Ha           -291.537841089 eV
+  ------------------------------------ 
+  End decomposition of the XC Energy 
+  ------------------------------------ 
+
+------------------------------------------------------------
+
+------------------------------------------------------------------------------
+  Final output of selected total energy values:
+
+  The following output summarizes some interesting total energy values
+  at the end of a run (AFTER all relaxation, molecular dynamics, etc.).
+
+  | Total energy of the DFT / Hartree-Fock s.c.f. calculation      :        -617313.638311325 eV
+  | Final zero-broadening corrected energy (caution - metals only) :        -617313.638311325 eV
+  | For reference only, the value of 1 Hartree used in FHI-aims is :             27.211384500 eV
+  | For reference only, the overall average (free atom contribution
+  | + realspace contribution) of the electrostatic potential after
+  | s.c.f. convergence is                                          :            -20.166331035 eV
+
+  Before relying on these values, please be sure to understand exactly which
+  total energy value is referred to by a given number. Different objects may
+  all carry the same name 'total energy'. Definitions:
+
+  Total energy of the DFT / Hartree-Fock s.c.f. calculation:
+  | Note that this energy does not include ANY quantities calculated after the
+  | s.c.f. cycle, in particular not ANY RPA, MP2, etc. many-body perturbation terms.
+
+  Final zero-broadening corrected energy:
+  | For metallic systems only, a broadening of the occupation numbers at the Fermi
+  | level can be extrapolated back to zero broadening by an electron-gas inspired
+  | formula. For all systems that are not real metals, this value can be
+  | meaningless and should be avoided.
+
+------------------------------------------------------------------------------
+  Methods described in the following list of references were used in this FHI-aims run.
+  If you publish the results, please make sure to cite these reference if they apply.
+  FHI-aims is an academic code, and for our developers (often, Ph.D. students
+  and postdocs), scientific credit in the community is essential.
+  Thank you for helping us!
+
+  For any use of FHI-aims, please cite:
+
+    Volker Blum, Ralf Gehrke, Felix Hanke, Paula Havu, Ville Havu,
+    Xinguo Ren, Karsten Reuter, and Matthias Scheffler
+    'Ab initio molecular simulations with numeric atom-centered orbitals'
+    Computer Physics Communications 180, 2175-2196 (2009)
+    http://doi.org/10.1016/j.cpc.2009.06.022
+
+
+  The provided symmetry information was generated with SPGlib:
+
+    Atsushi Togo, Yusuke Seto, Dimitar Pashov
+    SPGlib 1.7.3 obtained from http://spglib.sourceforge.net
+    Licence: New BSD license
+    Copyright (C) 2008 Atsushi Togo
+
+
+  The ELSI infrastructure was used in your run to solve the Kohn-Sham electronic structure.
+  Please check out https://wordpress.elsi-interchange.org to learn more.
+  If scalability is important for your project, please acknowledge ELSI by citing:
+
+    V. W-z. Yu, F. Corsetti, A. Garcia, W. P. Huhn, M. Jacquelin, W. Jia,
+    B. Lange, L. Lin, J. Lu, W. Mi, A. Seifitokaldani, A. Vazquez-Mayagoitia,
+    C. Yang, H. Yang, and V. Blum
+    'ELSI: A unified software interface for Kohn-Sham electronic structure solvers'
+    Computer Physics Communications 222, 267-285 (2018).
+    http://doi.org/10.1016/j.cpc.2017.09.007
+
+
+  For the real-space grid partitioning and parallelization used in this calculation, please cite:
+
+    Ville Havu, Volker Blum, Paula Havu, and Matthias Scheffler,
+    'Efficient O(N) integration for all-electron electronic structure calculation'
+    'using numerically tabulated basis functions'
+    Journal of Computational Physics 228, 8367-8379 (2009).
+    http://doi.org/10.1016/j.jcp.2009.08.008
+
+  Of course, there are many other important community references, e.g., those cited in the
+  above references. Our list is limited to references that describe implementations in the
+  FHI-aims code. The reason is purely practical (length of this list) - please credit others as well.
+------------------------------------------------------------
+Warnings summary:
+
+At least    2 warnings were raised during execution.
+
+------------------------------------------------------------
+          Leaving FHI-aims.
+          Date     :  20261229, Time     :  045735.728
+
+          Computational steps:
+          | Number of self-consistency cycles          :           15
+          | Number of SCF (re)initializations          :            1
+
+          Detailed time accounting                     :  max(cpu_time)    wall_clock(cpu1)
+          | Total time                                  :       62.410 s          62.876 s
+          | Preparation time                            :        0.270 s           0.271 s
+          | Boundary condition initalization            :        0.137 s           0.279 s
+          | Grid partitioning                           :        0.115 s           0.115 s
+          | Preloading free-atom quantities on grid     :        0.393 s           0.395 s
+          | Free-atom superposition energy              :        0.024 s           0.025 s
+          | Total time for integrations                 :       31.555 s          31.693 s
+          | Total time for solution of K.-S. equations  :        1.260 s           1.268 s
+          | Total time for density update               :       27.440 s          27.559 s
+          | Total time for mixing                       :        0.017 s           0.015 s
+          | Total time for Hartree multipole update     :        0.020 s           0.024 s
+          | Total time for Hartree multipole sum        :        1.161 s           1.165 s
+          | Total time for total energy evaluation      :        0.004 s           0.005 s
+          | Total time for scaled ZORA corrections      :        0.000 s           0.000 s
+
+          Partial memory accounting:
+          | Residual value for overall tracked memory usage across tasks:     0.000000 MB (should be 0.000000 MB)
+          | Peak values for overall tracked memory usage:
+          |   Minimum:       53.243 MB (on task 18 after allocating gradient_basis_wave)
+          |   Maximum:       56.232 MB (on task 23 after allocating gradient_basis_wave)
+          |   Average:       54.320 MB
+          | Largest tracked array allocation:
+          |   Minimum:       22.075 MB (hamiltonian_shell on task 18)
+          |   Maximum:       24.555 MB (hamiltonian_shell on task 23)
+          |   Average:       22.931 MB
+          Note:  These values currently only include a subset of arrays which are explicitly tracked.
+          The "true" memory usage will be greater.
+
+          Have a nice day.
+------------------------------------------------------------
